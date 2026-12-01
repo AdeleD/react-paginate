@@ -2,6 +2,10 @@
 
 - Removed support for depecrated `extraAriaContext` (please use `ariaLabelBuilder` instead)
 
+## >= 8.3.1
+
+- Add ES module build (`dist/react-paginate.mjs`), ESM TypeScript declarations (`dist/react-paginate.d.mts`), and package `exports` / `module` fields to fix default import interop in Vite 8+ and modern bundlers while preserving existing CommonJS exports (see https://github.com/AdeleD/react-paginate/issues/530 and https://github.com/AdeleD/react-paginate/issues/497).
+
 ## >= 8.3.0
 
 - Add React 19 to peer dependencies.

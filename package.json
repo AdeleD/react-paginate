@@ -3,6 +3,26 @@
   "version": "8.3.0",
   "description": "A ReactJS component that creates a pagination.",
   "main": "./dist/react-paginate.js",
+  "module": "./dist/react-paginate.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/react-paginate.d.mts",
+        "default": "./dist/react-paginate.mjs"
+      },
+      "require": {
+        "types": "./index.d.ts",
+        "default": "./dist/react-paginate.js"
+      },
+      "default": {
+        "types": "./index.d.ts",
+        "default": "./dist/react-paginate.js"
+      }
+    },
+    "./package.json": "./package.json",
+    "./theme/basic/react-paginate.css": "./theme/basic/react-paginate.css"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/AdeleD/react-paginate"
