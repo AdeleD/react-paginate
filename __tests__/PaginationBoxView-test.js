@@ -2036,6 +2036,54 @@ describe('Test custom props', () => {
     ).toBe('Previous page');
   });
 
+  it('should use custom button text as the accessible name', () => {
+    const { rerender } = render(
+      <PaginationBoxView
+        pageCount={3}
+        previousLabel="上一页"
+        nextLabel="下一页"
+      />
+    );
+
+    expect(screen.getByRole('button', { name: '上一页' })).toBeDefined();
+    expect(screen.getByRole('button', { name: '下一页' })).toBeDefined();
+
+    rerender(<PaginationBoxView pageCount={3} nextLabel="Suivant" />);
+
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Suivant' })).toBeDefined();
+  });
+
+  it('should prefer explicit aria labels over custom button text', () => {
+    render(
+      <PaginationBoxView
+        pageCount={3}
+        previousLabel="Précédent"
+        previousAriaLabel="Page précédente"
+        nextLabel="Suivant"
+        nextAriaLabel="Page suivante"
+      />
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Page précédente' })
+    ).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Page suivante' })).toBeDefined();
+  });
+
+  it('should keep accessible names for icon buttons', () => {
+    render(
+      <PaginationBoxView
+        pageCount={3}
+        previousLabel={<svg aria-hidden="true" />}
+        nextLabel="»"
+      />
+    );
+
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeDefined();
+  });
+
   it('should render custom aria labels if they are defined', async function () {
     render(
       <PaginationBoxView

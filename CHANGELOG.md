@@ -1,6 +1,7 @@
 ## >= 9.0.0 (WIP)
 
 - Removed support for depecrated `extraAriaContext` (please use `ariaLabelBuilder` instead)
+- Use custom `previousLabel` and `nextLabel` text as accessible button names unless an explicit ARIA label is provided ([#525](https://github.com/AdeleD/react-paginate/issues/525)).
 
 ## >= 8.3.0
 
