@@ -6,6 +6,15 @@ import PageView from './PageView';
 import BreakView from './BreakView';
 import { classNameIfDefined } from './utils';
 
+// Let custom text name the button. Keep a descriptive name for icons and arrows.
+function getDefaultAriaLabel(label, defaultLabel, fallback) {
+  return typeof label !== 'string' ||
+    label === defaultLabel ||
+    /^[\s<>«»‹›←→❮❯]*$/.test(label)
+    ? fallback
+    : undefined;
+}
+
 export default class PaginationBoxView extends Component {
   static propTypes = {
     pageCount: PropTypes.number.isRequired,
@@ -60,12 +69,10 @@ export default class PaginationBoxView extends Component {
     activeClassName: 'selected',
     previousLabel: 'Previous',
     previousClassName: 'previous',
-    previousAriaLabel: 'Previous page',
     prevPageRel: 'prev',
     prevRel: 'prev',
     nextLabel: 'Next',
     nextClassName: 'next',
-    nextAriaLabel: 'Next page',
     nextPageRel: 'next',
     nextRel: 'next',
     breakLabel: '...',
@@ -540,12 +547,20 @@ export default class PaginationBoxView extends Component {
       previousLabel,
       previousClassName,
       previousLinkClassName,
-      previousAriaLabel,
+      previousAriaLabel = getDefaultAriaLabel(
+        previousLabel,
+        PaginationBoxView.defaultProps.previousLabel,
+        'Previous page'
+      ),
       prevRel,
       nextLabel,
       nextClassName,
       nextLinkClassName,
-      nextAriaLabel,
+      nextAriaLabel = getDefaultAriaLabel(
+        nextLabel,
+        PaginationBoxView.defaultProps.nextLabel,
+        'Next page'
+      ),
       nextRel,
     } = this.props;
 
