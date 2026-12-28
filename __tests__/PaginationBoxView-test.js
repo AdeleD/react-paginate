@@ -15,6 +15,30 @@ import PaginationBoxView from '../react_components/PaginationBoxView';
 const DEFAULT_PAGE_COUNT = 10;
 
 describe('Test rendering', () => {
+  it('omits the trailing break when no margin pages are displayed', () => {
+    const { container, rerender } = render(
+      <PaginationBoxView
+        pageCount={20}
+        pageRangeDisplayed={4}
+        marginPagesDisplayed={0}
+        forcePage={9}
+      />
+    );
+
+    expect(container.querySelector('.break')).toBeNull();
+    expect(screen.getByText('10').getAttribute('aria-current')).toBe('page');
+
+    rerender(
+      <PaginationBoxView
+        pageCount={20}
+        pageRangeDisplayed={4}
+        marginPagesDisplayed={1}
+        forcePage={9}
+      />
+    );
+    expect(container.querySelectorAll('.break')).toHaveLength(2);
+  });
+
   it('should render a pagination component', async () => {
     render(<PaginationBoxView pageCount={DEFAULT_PAGE_COUNT} />);
 

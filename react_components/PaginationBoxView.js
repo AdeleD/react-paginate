@@ -473,8 +473,8 @@ export default class PaginationBoxView extends Component {
           breakLabel &&
           pagesBreaking.length > 0 &&
           pagesBreaking[pagesBreaking.length - 1].display !== breakView &&
-          // We do not show break if only one active page is displayed.
-          (pageRangeDisplayed > 0 || marginPagesDisplayed > 0)
+          // Without margin pages there is no second range to separate.
+          marginPagesDisplayed > 0
         ) {
           const useBreakAriaLabel =
             index < selected

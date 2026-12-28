@@ -1,5 +1,6 @@
 ## >= 9.0.0 (WIP)
 
+- Omit the trailing break when `marginPagesDisplayed` is zero (#466).
 - Removed support for depecrated `extraAriaContext` (please use `ariaLabelBuilder` instead)
 
 ## >= 8.3.0
